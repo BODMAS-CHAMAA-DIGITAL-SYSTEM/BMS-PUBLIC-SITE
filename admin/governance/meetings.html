@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meetings | BODMAS Admin</title>
+
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+<header class="admin-topbar">
+  <button class="admin-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <a href="../dashboard.html" class="admin-brand">
+    <img src="../../docs/assets/images/bodmas-chamaa-logo.png" alt="BODMAS CHAMAA" height="30">
+    <span>BODMAS Admin</span>
+    <span class="admin-badge">ADMIN</span>
+  </a>
+
+  <div class="admin-user">
+    <span class="admin-role">Super Admin</span>
+    <a href="../index.html" class="admin-logout">Logout</a>
+  </div>
+</header>
+
+<aside class="admin-sidebar" id="adminSidebar" aria-hidden="true">
+  <nav class="admin-nav">
+
+    <div class="admin-nav-group">
+      <span class="admin-nav-label">Overview</span>
+      <a href="../dashboard.html">Dashboard</a>
+    </div>
+
+    <div class="admin-nav-group">
+      <span class="admin-nav-label">Members</span>
+      <a href="../members/index.html">All Members</a>
+      <a href="../members/applications.html">Applications</a>
+      <a href="../members/officials.html">Officials</a>
+    </div>
+
+    <div class="admin-nav-group">
+      <span class="admin-nav-label">Finance</span>
+      <a href="../finance/contributions.html">Contributions</a>
+      <a href="../finance/transactions.html">Transactions</a>
+      <a href="../finance/income.html">Income</a>
+      <a href="../finance/expenses.html">Expenses</a>
+      <a href="../finance/reconciliation.html">Reconciliation</a>
+    </div>
+
+    <div class="admin-nav-group">
+      <span class="admin-nav-label">Loans</span>
+      <a href="../loans/applications.html">Applications</a>
+      <a href="../loans/active.html">Active Loans</a>
+      <a href="../loans/repayments.html">Repayments</a>
+      <a href="../loans/guarantors.html">Guarantors</a>
+    </div>
+
+    <div class="admin-nav-group">
+      <span class="admin-nav-label">Investments</span>
+      <a href="../investments/portfolio.html">Portfolio</a>
+      <a href="../investments/projects.html">Projects</a>
+      <a href="../investments/assets.html">Assets</a>
+    </div>
+
+    <div class="admin-nav-group">
+      <span class="admin-nav-label">Governance</span>
+      <a href="../governance/meetings.html">Meetings</a>
+      <a href="../governance/attendance.html">Attendance</a>
+      <a href="../governance/minutes.html">Minutes</a>
+      <a href="../governance/resolutions.html">Resolutions</a>
+    </div>
+
+    <div class="admin-nav-group">
+      <span class="admin-nav-label">Reports</span>
+      <a href="../reports/financial.html">Financial</a>
+      <a href="../reports/membership.html">Membership</a>
+      <a href="../reports/loans.html">Loans</a>
+      <a href="../reports/investments.html">Investments</a>
+    </div>
+
+    <div class="admin-nav-group">
+      <span class="admin-nav-label">System</span>
+      <a href="../documents/index.html">Documents</a>
+      <a href="../notifications/index.html">Notifications</a>
+      <a href="../audit/index.html">Audit Log</a>
+      <a href="../settings/index.html">Settings</a>
+    </div>
+
+    <a href="../../docs/index.html" class="admin-back">&larr; Public Site</a>
+  </nav>
+</aside>
+<div class="admin-overlay" id="adminOverlay" hidden></div>
+
+
+
+
+
+
+
+  <main class="admin-main">
+    <div class="admin-page-header">
+      <h1>Meetings</h1>
+      <p>Schedule and manage group meetings.</p>
+    </div>
+
+    <div class="admin-card">
+      <h2>Schedule Meeting</h2>
+      <form data-meeting-form style="display:grid;gap:12px;margin-top:8px">
+        <div>
+          <label style="font-size:0.85rem;font-weight:600">Title *</label>
+          <input name="title" required placeholder="Monthly General Meeting" style="width:100%;padding:10px;border:1px solid #d7dde3;border-radius:6px;font-size:1rem;margin-top:4px">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label style="font-size:0.85rem;font-weight:600">Type *</label>
+            <select name="meeting_type" required style="width:100%;padding:10px;border:1px solid #d7dde3;border-radius:6px;font-size:1rem;margin-top:4px">
+              <option value="ordinary">Ordinary</option>
+              <option value="agm">AGM</option>
+              <option value="egm">EGM</option>
+              <option value="committee">Committee</option>
+              <option value="emergency">Emergency</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.85rem;font-weight:600">Scheduled At *</label>
+            <input name="scheduled_at" type="datetime-local" required style="width:100%;padding:10px;border:1px solid #d7dde3;border-radius:6px;font-size:1rem;margin-top:4px">
+          </div>
+        </div>
+        <div>
+          <label style="font-size:0.85rem;font-weight:600">Location</label>
+          <input name="location" placeholder="Bamburi Office" style="width:100%;padding:10px;border:1px solid #d7dde3;border-radius:6px;font-size:1rem;margin-top:4px">
+        </div>
+        <div>
+          <label style="font-size:0.85rem;font-weight:600">Agenda</label>
+          <textarea name="agenda" rows="3" style="width:100%;padding:10px;border:1px solid #d7dde3;border-radius:6px;font-size:1rem;margin-top:4px;font-family:inherit"></textarea>
+        </div>
+        <button type="submit" style="padding:12px;background:#0b7fab;color:#fff;border:none;border-radius:6px;font-weight:700;font-size:1rem;cursor:pointer">Schedule Meeting</button>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <h2>All Meetings</h2>
+      <div data-meetings-list><p>Loading...</p></div>
+    </div>
+  </main>
+
+
+
+  <script src="../assets/js/admin.js" defer></script>
+<footer class="admin-footer">
+  <p>&copy; 2026 BODMAS CHAMAA &mdash; Admin System</p>
+</footer>
+</body>
+</html>

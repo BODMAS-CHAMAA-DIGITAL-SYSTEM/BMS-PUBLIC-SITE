@@ -34,3 +34,4 @@ coverage/
 *.dump
 *.backup
 backups/
+docs.v1.bak/
